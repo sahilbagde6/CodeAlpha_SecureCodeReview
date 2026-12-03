@@ -1,74 +1,24 @@
-# CodeAlpha_SecureCodeReview
+# Secure Code Review: SQL Injection
 
-## 🚀 Overview
-Secure Coding Review project for CodeAlpha Cyber Security Internship.  
-Includes sample vulnerable code, identified vulnerabilities, fixes, and a brief report with recommendations.
+A focused, local educational example comparing unsafe SQL string construction with parameterized queries and password hashing. The vulnerable function is intentionally unsafe and exists only for an in-memory test demonstration.
 
----
+## Files
 
-## 🔍 Contents
-- `vulnerable/` — vulnerable sample apps (Python examples)
-- `fixed/` — secure versions with fixes applied
-- `report/SecureCodeReview_Report.pdf` — findings & remediation steps
-- `tools/` — static analyzer configs & scripts (e.g., Bandit for Python)
+- `Secure-Coding.py` — intentionally vulnerable query, isolated to a disposable in-memory database
+- `Secure-CodingFix.py` — parameterized lookup and PBKDF2-HMAC-SHA256 password verification
+- `tests/test_login.py` — proves the unsafe example can be bypassed and the safe example rejects that input
+- `Demo` — short explanatory text example
 
----
+## Run
 
-## 🛠 Example Vulnerability Found
-**Issue:** SQL Injection in Python `login()` using string formatting  
-**Vulnerable code:**
-```python
-cursor.execute(f"SELECT * FROM users WHERE username='{username}' AND password='{password}'")
+```bash
+python Secure-Coding.py
+python Secure-CodingFix.py
+python -m unittest discover -s tests
+```
 
-Fix:
+Python 3.10+ is required. The project uses only the standard library.
 
-cursor.execute("SELECT * FROM users WHERE username=? AND password=?", (username, password))
----
+## Scope and safety
 
-✅ Checklist used for review
-
-Input validation & sanitization
-
-Use of parameterized queries / prepared statements
-
-Password storage (use hashing + salt)
-
-No hardcoded secrets
-
-Proper error handling (no stack traces to users)
-
-Use static analysis tools (Bandit / SonarQube)
-
-
-
----
-
-▶️ How to run static scan (Python example)
-
-pip install bandit
-bandit -r vulnerable/
-
-
----
-
-📄 Report
-
-The report/ folder contains:
-
-Summary of findings (High/Medium/Low)
-
-Repro steps & PoC (if safe)
-
-Recommended fixes & code snippets
-
-
-
----
-
-⚠️ Ethics
-
-Only perform code reviews with permission. Don’t test or exploit live apps without authorization.
-
-🙌 Credits
-
-Prepared under CodeAlpha Cyber Security Internship.
+The vulnerable script is a deliberately insecure teaching sample. It creates only an in-memory database and must not be copied into an application or used with real data. The fixed sample demonstrates parameter binding and password hashing, but it is not a complete authentication system; production systems also need rate limits, account lifecycle controls, secure session management, and operational review.
